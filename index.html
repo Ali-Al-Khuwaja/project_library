@@ -19,30 +19,40 @@
   </header>
   <main class="container">
     <div class="grid gridContainer"></div>
-    <dialog>
-      <article>
-        <header>
-          <h1>Add a new book</h1>
-        </header>
-        <fieldset>
-          <legend>The new book's data</legend>
-          <label for="name">Enter the book's name :</label>
-          <input type="text" id="name" name="bookName" placeholder="Click here to enter name" aria-label="Text"
-            class="title" />
-          <label for="author">Enter the book's author name :</label>
-          <input type="text" id="author" name="bookAuthor" placeholder="Click here to enter author name"
-            area-label="Text" class="author">
-          <label for="pages">Enter the amount of pages :</label>
-          <input type="number" id="pages" name="pageNumber" placeholder="Click here to enter the amount of pages"
-            area-label="Number" class="pages">
-          <label>
-            <input type="checkbox" name="newBook" class="checkbox" />
-            I have read this book
-          </label>
-        </fieldset>
-        <button class="secondary closeDialog">Cancel</button>
-        <button class="addBookDialog">Add Book</button>
-      </article>
+    <form action="">
+      <dialog>
+        <article>
+          <header>
+            <h1>Add a new book</h1>
+          </header>
+          <fieldset>
+            <legend>The new book's data</legend>
+
+            <label for="name">Enter the book's name :
+              <input type="text" id="name" name="bookName" placeholder="Click here to enter name" aria-label="Text"
+                class="title" required>
+            </label>
+
+            <label for="author">Enter the book's author name :
+              <input type="text" id="author" name="bookAuthor" placeholder="Click here to enter author name"
+                area-label="Text" class="author" required>
+            </label>
+
+            <label for="pages">Enter the amount of pages :
+              <input type="number" id="pages" name="pageNumber" placeholder="Click here to enter the amount of pages"
+                area-label="Number" class="pages" required>
+            </label>
+
+            <label>
+              <input type="checkbox" name="newBook" class="checkbox" />
+              I have read this book
+            </label>
+
+          </fieldset>
+          <button class="secondary closeDialog">Cancel</button>
+          <button class="addBookDialog">Add Book</button>
+        </article>
+    </form>
     </dialog>
     <button class="addNewBook">Add New Book</button>
   </main>

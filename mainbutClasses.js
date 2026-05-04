@@ -28,6 +28,7 @@ class DOMManager {
     this.bookAuthor = document.querySelector(".author");
     this.bookPages = document.querySelector(".pages");
     this.checkbox = document.querySelector(".checkbox");
+    this.form = document.querySelector("form");
 
     this.gridContainer = document.querySelector(".gridContainer");
 
@@ -82,15 +83,50 @@ class DOMManager {
     this.closeDialog.addEventListener("click", () => {
       this.dialog.close();
     });
-    this.addBookDialog.addEventListener("click", () => {
+    this.form.addEventListener("submit", (e) => {
+      // 1. Check validity
+      if (!this.form.checkValidity()) {
+        e.preventDefault(); // stop submission
+        this.form.reportValidity(); // show browser errors
+        return;
+      }
+
+      // 2. If valid → proceed
+      e.preventDefault(); // prevent page reload anyway
+
       this.dialog.close();
+
       Book.addBookRequest(
         this.bookTitle.value,
         this.bookAuthor.value,
         this.bookPages.value,
-        this.checkbox.checked
+        this.checkbox.checked,
       );
+      this.form.reset();
       this.display();
+    });
+    this.bookTitle.addEventListener("input", () => {
+      if (this.bookTitle.validity.valueMissing) {
+        this.bookTitle.setCustomValidity("The book title must be filled!");
+      } else {
+        this.bookTitle.setCustomValidity("");
+      }
+    });
+
+    this.bookAuthor.addEventListener("input", () => {
+      if (this.bookAuthor.validity.valueMissing) {
+        this.bookAuthor.setCustomValidity("The author name must be filled!");
+      } else {
+        this.bookAuthor.setCustomValidity("");
+      }
+    });
+
+    this.bookPages.addEventListener("input", () => {
+      if (this.bookPages.validity.valueMissing) {
+        this.bookPages.setCustomValidity("Pages are required!");
+      } else {
+        this.bookPages.setCustomValidity("");
+      }
     });
   }
 }
